@@ -52,6 +52,38 @@ def login_form():
 
 @app.route("/v1/login", methods=["POST"])
 def login_api():
+    """
+    Faz login e devolve um token JWT
+    ---
+    tags:
+      - Login
+    parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+          required: [usuario, senha]
+          properties:
+            usuario:
+              type: string
+              example: admin
+            senha:
+              type: string
+              example: admin
+    responses:
+      200:
+        description: Token gerado
+        schema:
+          type: object
+          properties:
+            token:
+              type: string
+      400:
+        description: Usuário ou senha não informados
+      401:
+        description: Usuário ou senha inválidos
+    """
     data = request.get_json(silent=True)
     if not data or not data.get("usuario") or not data.get("senha"):
         return {"error": "Informe usuario e senha"}, 400

@@ -12,6 +12,19 @@ def aluno_dict(a):
 @app.route("/v1/alunos", methods=["GET"])
 @token_obrigatorio
 def alunos_all():
+    """
+    Lista os alunos do banco (exige token)
+    ---
+    tags:
+      - Alunos (JWT)
+    security:
+      - Bearer: []
+    responses:
+      200:
+        description: Lista de alunos
+      401:
+        description: Token não informado, inválido ou expirado
+    """
     alunos = Session().query(Aluno.Aluno).all()
     return [aluno_dict(a) for a in alunos], 200
 
@@ -19,6 +32,41 @@ def alunos_all():
 @app.route("/v1/alunos", methods=["POST"])
 @token_obrigatorio
 def alunos_create():
+    """
+    Cadastra um aluno no banco (exige token)
+    ---
+    tags:
+      - Alunos (JWT)
+    security:
+      - Bearer: []
+    parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+          required: [nome, nota1, nota2, nota3]
+          properties:
+            nome:
+              type: string
+              example: Ana
+            nota1:
+              type: number
+              example: 8
+            nota2:
+              type: number
+              example: 7
+            nota3:
+              type: number
+              example: 9
+    responses:
+      201:
+        description: Aluno criado
+      400:
+        description: JSON inválido ou campos faltando
+      401:
+        description: Token não informado, inválido ou expirado
+    """
     data = request.get_json(silent=True)
     if data is None:
         return {"error": "Invalid JSON"}, 400
