@@ -1,3 +1,4 @@
+import os
 from flask import Flask
 from flask_login import LoginManager
 from sqlalchemy.orm import sessionmaker
@@ -5,6 +6,8 @@ from werkzeug.security import generate_password_hash
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'ATIVIDADE_FLASK'
+# segredo usado para assinar os tokens JWT
+app.config['JWT_SECRET'] = os.environ.get('JWT_SECRET', 'SEGREDO_JWT_ATIVIDADE_PW2_IFCE_2026_TROQUE_ISSO')
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -19,6 +22,8 @@ from controllers.StaticController import *
 from controllers.ProblemaController import *
 from controllers.AutorController import *
 from controllers.AdminController import *
+from controllers.AuthController import *
+from controllers.AlunoControllerRest import *
 
 
 if __name__ == "__main__":

@@ -4,11 +4,50 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>{% block titulo %}Atividade{% endblock %}</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
 	<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
 </head>
 <body>
-	<main class="card">
-		{% block content %}{% endblock %}
-	</main>
+	<nav>
+		<div class="navbar">
+			<h1 style="color: white;">Atividade</h1>
+			<div class="hamburger" id="hamburger">
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+			<ul class="menu" id="menu">
+				<li><a href="/home">Home</a></li>
+				<li><a href="/index">Problema</a></li>
+				<li><a href="/autor">Autor</a></li>
+				<li><a href="/login">Login JWT</a></li>
+				<li><a href="/admin/alunos">Administração</a></li>
+				<li><a href="/admin/register">Registrar</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<div class="conteudo">
+		<main class="card">
+			{% block content %}{% endblock %}
+		</main>
+	</div>
+
+	<script>
+		const hamburger = document.getElementById('hamburger');
+		const menu = document.getElementById('menu');
+
+		hamburger.addEventListener('click', () => {
+			hamburger.classList.toggle('active');
+			menu.classList.toggle('active');
+		});
+
+		document.querySelectorAll('.menu a').forEach(link => {
+			link.addEventListener('click', () => {
+				hamburger.classList.remove('active');
+				menu.classList.remove('active');
+			});
+		});
+	</script>
 </body>
 </html>
